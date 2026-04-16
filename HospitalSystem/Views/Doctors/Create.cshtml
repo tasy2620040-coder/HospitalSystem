@@ -1,0 +1,39 @@
+@model HospitalSystem.Models.Doctor
+@{ ViewData["Title"] = "إضافة دكتور جديد"; }
+<div class="card" style="max-width:650px;margin:auto">
+    <div class="card-header bg-success text-white"><i class="bi bi-person-badge-fill me-2"></i>إضافة دكتور جديد</div>
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" placeholder="د. الاسم الكامل"/>
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Specialization" class="form-label"></label>
+                    <select asp-for="Specialization" class="form-select">
+                        <option>باطنة</option><option>أطفال</option><option>جراحة</option>
+                        <option>عيون</option><option>أسنان</option><option>قلب وأوعية دموية</option>
+                        <option>عظام</option><option>جلدية</option><option>نساء وتوليد</option><option>أخرى</option>
+                    </select>
+                    <span asp-validation-for="Specialization" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Phone" class="form-label"></label>
+                    <input asp-for="Phone" class="form-control" placeholder="01xxxxxxxxx"/>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" placeholder="doctor@hospital.com" type="email"/>
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-success"><i class="bi bi-check-lg me-1"></i>حفظ</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">إلغاء</a>
+            </div>
+        </form>
+    </div>
+</div>

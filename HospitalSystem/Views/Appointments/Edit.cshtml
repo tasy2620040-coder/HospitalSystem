@@ -1,0 +1,39 @@
+@model HospitalSystem.Models.Appointment
+@{ ViewData["Title"] = "تعديل الموعد"; }
+<div class="card" style="max-width:650px;margin:auto">
+    <div class="card-header bg-warning text-dark"><i class="bi bi-pencil-fill me-2"></i>تعديل الموعد</div>
+    <div class="card-body">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="Id"/>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="PatientId" class="form-label"></label>
+                    <select asp-for="PatientId" asp-items="ViewBag.PatientId" class="form-select"></select>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="DoctorId" class="form-label"></label>
+                    <select asp-for="DoctorId" asp-items="ViewBag.DoctorId" class="form-select"></select>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Date" class="form-label"></label>
+                    <input asp-for="Date" class="form-control" type="datetime-local"/>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Status" class="form-label"></label>
+                    <select asp-for="Status" class="form-select">
+                        <option>مجدول</option><option>مكتمل</option><option>ملغي</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Notes" class="form-label"></label>
+                    <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-warning text-dark"><i class="bi bi-check-lg me-1"></i>حفظ</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">إلغاء</a>
+            </div>
+        </form>
+    </div>
+</div>

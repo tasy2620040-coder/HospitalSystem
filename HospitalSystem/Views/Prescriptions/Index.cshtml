@@ -1,0 +1,33 @@
+@model IEnumerable<HospitalSystem.Models.Prescription>
+@{ ViewData["Title"] = "الوصفات الطبية"; }
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-file-earmark-medical-fill me-2 text-danger"></i>الوصفات الطبية</span>
+        <a asp-action="Create" class="btn btn-danger btn-sm"><i class="bi bi-file-earmark-plus-fill me-1"></i>وصفة جديدة</a>
+    </div>
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead><tr><th>#</th><th>المريض</th><th>الدكتور</th><th>الدواء</th><th>الجرعة</th><th>التاريخ</th><th>إجراءات</th></tr></thead>
+            <tbody>
+                @if (!Model.Any()) { <tr><td colspan="7" class="text-center text-muted py-4">لا توجد وصفات طبية</td></tr> }
+                @foreach (var p in Model)
+                {
+                <tr>
+                    <td>@p.Id</td>
+                    <td>@p.Appointment?.Patient?.Name</td>
+                    <td>@p.Appointment?.Doctor?.Name</td>
+                    <td class="fw-bold text-danger">@p.Medicine</td>
+                    <td>@p.Dosage</td>
+                    <td>@p.IssuedAt.ToString("dd/MM/yyyy")</td>
+                    <td class="d-flex gap-1">
+                        <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                        <form asp-action="Delete" asp-route-id="@p.Id" method="post" onsubmit="return confirm('حذف هذه الوصفة؟')">
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

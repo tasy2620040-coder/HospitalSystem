@@ -1,0 +1,112 @@
+@model IEnumerable<HospitalSystem.Models.Appointment>
+@{ ViewData["Title"] = "لوحة التحكم"; }
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-6">
+        <div class="stat-card" style="background:linear-gradient(135deg,#1a3a5c,#2980b9)">
+            <div class="d-flex justify-content-between align-items-start">
+                <div><p>إجمالي المرضى</p><h3>@ViewBag.PatientsCount</h3></div>
+                <i class="bi bi-people-fill stat-icon"></i>
+            </div>
+            <a asp-controller="Patients" asp-action="Index" class="text-white text-decoration-none small opacity-75">عرض الكل ←</a>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="stat-card" style="background:linear-gradient(135deg,#1a6b3a,#27ae60)">
+            <div class="d-flex justify-content-between align-items-start">
+                <div><p>الأطباء</p><h3>@ViewBag.DoctorsCount</h3></div>
+                <i class="bi bi-person-badge-fill stat-icon"></i>
+            </div>
+            <a asp-controller="Doctors" asp-action="Index" class="text-white text-decoration-none small opacity-75">عرض الكل ←</a>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="stat-card" style="background:linear-gradient(135deg,#7d5a00,#f39c12)">
+            <div class="d-flex justify-content-between align-items-start">
+                <div><p>المواعيد</p><h3>@ViewBag.AppointmentsCount</h3></div>
+                <i class="bi bi-calendar-check-fill stat-icon"></i>
+            </div>
+            <div class="d-flex gap-2 mt-1">
+                <span class="badge bg-white text-warning" style="font-size:0.7rem;">مجدول: @ViewBag.ScheduledCount</span>
+                <span class="badge bg-white text-success" style="font-size:0.7rem;">مكتمل: @ViewBag.CompletedCount</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="stat-card" style="background:linear-gradient(135deg,#7b1a1a,#e74c3c)">
+            <div class="d-flex justify-content-between align-items-start">
+                <div><p>الوصفات الطبية</p><h3>@ViewBag.PrescriptionsCount</h3></div>
+                <i class="bi bi-file-earmark-medical-fill stat-icon"></i>
+            </div>
+            <a asp-controller="Prescriptions" asp-action="Index" class="text-white text-decoration-none small opacity-75">عرض الكل ←</a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <span class="fw-bold"><i class="bi bi-clock-history me-2 text-primary"></i>آخر المواعيد</span>
+                <a asp-controller="Appointments" asp-action="Index" class="btn btn-sm btn-outline-primary">عرض الكل</a>
+            </div>
+            <div class="card-body p-0">
+                <table class="table mb-0">
+                    <thead><tr><th>المريض</th><th>الدكتور</th><th>التاريخ</th><th>الحالة</th></tr></thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        { <tr><td colspan="4" class="text-center text-muted py-5"><i class="bi bi-calendar-x fs-2 d-block mb-2"></i>لا توجد مواعيد بعد</td></tr> }
+                        @foreach (var a in Model)
+                        {
+                        <tr>
+                            <td><i class="bi bi-person-circle me-1 text-primary"></i>@a.Patient?.Name</td>
+                            <td><i class="bi bi-person-badge me-1 text-success"></i>@a.Doctor?.Name</td>
+                            <td><i class="bi bi-calendar3 me-1 text-muted"></i>@a.Date.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                @{ var bc = a.Status=="مكتمل"?"success":a.Status=="ملغي"?"danger":"warning"; }
+                                <span class="badge bg-@bc bg-opacity-10 text-@bc border border-@bc border-opacity-25">@a.Status</span>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header bg-white fw-bold"><i class="bi bi-lightning-charge-fill me-2 text-warning"></i>إجراءات سريعة</div>
+            <div class="card-body d-grid gap-2 p-3">
+                <a asp-controller="Patients" asp-action="Create" class="btn btn-primary py-2">
+                    <i class="bi bi-person-plus-fill me-2"></i>إضافة مريض جديد
+                </a>
+                <a asp-controller="Doctors" asp-action="Create" class="btn btn-success py-2">
+                    <i class="bi bi-plus-circle-fill me-2"></i>إضافة دكتور جديد
+                </a>
+                <a asp-controller="Appointments" asp-action="Create" class="btn py-2" style="background:linear-gradient(135deg,#7d5a00,#f39c12);color:#fff;">
+                    <i class="bi bi-calendar-plus-fill me-2"></i>حجز موعد جديد
+                </a>
+                <a asp-controller="Prescriptions" asp-action="Create" class="btn btn-danger py-2">
+                    <i class="bi bi-file-earmark-plus-fill me-2"></i>وصفة طبية جديدة
+                </a>
+            </div>
+        </div>
+        <div class="card mt-3">
+            <div class="card-header bg-white fw-bold"><i class="bi bi-info-circle-fill me-2 text-info"></i>ملخص سريع</div>
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between py-2 border-bottom">
+                    <span class="text-muted small">مواعيد مجدولة</span>
+                    <span class="badge bg-warning text-dark">@ViewBag.ScheduledCount</span>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom">
+                    <span class="text-muted small">مواعيد مكتملة</span>
+                    <span class="badge bg-success">@ViewBag.CompletedCount</span>
+                </div>
+                <div class="d-flex justify-content-between py-2">
+                    <span class="text-muted small">تاريخ اليوم</span>
+                    <span class="small fw-bold">@DateTime.Now.ToString("dd/MM/yyyy")</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

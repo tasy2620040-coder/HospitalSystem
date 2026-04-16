@@ -1,0 +1,36 @@
+@model HospitalSystem.Models.Prescription
+@{ ViewData["Title"] = "إضافة وصفة طبية"; }
+<div class="card" style="max-width:650px;margin:auto">
+    <div class="card-header bg-danger text-white"><i class="bi bi-file-earmark-plus-fill me-2"></i>إضافة وصفة طبية</div>
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+            <div class="row g-3">
+                <div class="col-12">
+                    <label asp-for="AppointmentId" class="form-label"></label>
+                    <select asp-for="AppointmentId" asp-items="ViewBag.AppointmentId" class="form-select">
+                        <option value="">-- اختر الموعد --</option>
+                    </select>
+                    <span asp-validation-for="AppointmentId" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Medicine" class="form-label"></label>
+                    <input asp-for="Medicine" class="form-control" placeholder="اسم الدواء"/>
+                    <span asp-validation-for="Medicine" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Dosage" class="form-label"></label>
+                    <input asp-for="Dosage" class="form-control" placeholder="مثال: حبة كل 8 ساعات"/>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Notes" class="form-label"></label>
+                    <textarea asp-for="Notes" class="form-control" rows="3" placeholder="تعليمات إضافية..."></textarea>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-danger"><i class="bi bi-check-lg me-1"></i>حفظ الوصفة</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">إلغاء</a>
+            </div>
+        </form>
+    </div>
+</div>

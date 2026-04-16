@@ -1,0 +1,45 @@
+@model HospitalSystem.Models.Patient
+@{ ViewData["Title"] = "تفاصيل المريض"; }
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body py-4">
+                <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3" style="width:80px;height:80px;font-size:2rem">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+                <h5 class="mb-1">@Model.Name</h5>
+                <p class="text-muted small mb-3">@Model.Gender | @Model.Age سنة</p>
+                <p class="mb-1"><i class="bi bi-telephone me-2 text-primary"></i>@Model.Phone</p>
+                @if (Model.Address != null) { <p class="mb-1"><i class="bi bi-geo-alt me-2 text-danger"></i>@Model.Address</p> }
+                <p class="mb-0 text-muted small">تسجيل: @Model.RegisteredAt.ToString("dd/MM/yyyy")</p>
+            </div>
+            <div class="card-footer bg-white d-flex gap-2 justify-content-center">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-warning">تعديل</a>
+                <a asp-action="Index" class="btn btn-sm btn-outline-secondary">رجوع</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-white"><i class="bi bi-calendar-check me-2 text-primary"></i>مواعيد المريض (@Model.Appointments?.Count)</div>
+            <div class="card-body p-0">
+                <table class="table mb-0">
+                    <thead><tr><th>الدكتور</th><th>التاريخ</th><th>الحالة</th><th>وصفات</th></tr></thead>
+                    <tbody>
+                        @if (Model.Appointments == null || !Model.Appointments.Any())
+                        { <tr><td colspan="4" class="text-center text-muted py-3">لا توجد مواعيد</td></tr> }
+                        @foreach (var a in Model.Appointments ?? new List<HospitalSystem.Models.Appointment>())
+                        {
+                        <tr>
+                            <td>@a.Doctor?.Name</td>
+                            <td>@a.Date.ToString("dd/MM/yyyy")</td>
+                            <td><span class="badge @(a.Status=="مكتمل"?"bg-success":a.Status=="ملغي"?"bg-danger":"bg-warning text-dark")">@a.Status</span></td>
+                            <td>@(a.Prescriptions?.Count ?? 0) وصفة</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

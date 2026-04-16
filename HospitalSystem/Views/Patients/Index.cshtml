@@ -1,0 +1,39 @@
+@model IEnumerable<HospitalSystem.Models.Patient>
+@{ ViewData["Title"] = "المرضى"; }
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-people-fill me-2 text-primary"></i>قائمة المرضى</span>
+        <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-person-plus-fill me-1"></i>إضافة مريض</a>
+    </div>
+    <div class="card-body">
+        <form method="get" class="mb-3 d-flex gap-2">
+            <input name="search" value="@ViewBag.Search" class="form-control" placeholder="بحث بالاسم أو الهاتف..." style="max-width:300px"/>
+            <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search"></i></button>
+        </form>
+        <table class="table table-hover">
+            <thead><tr><th>#</th><th>الاسم</th><th>العمر</th><th>الجنس</th><th>الهاتف</th><th>تاريخ التسجيل</th><th>إجراءات</th></tr></thead>
+            <tbody>
+                @if (!Model.Any())
+                { <tr><td colspan="7" class="text-center text-muted py-4">لا يوجد مرضى مسجلون</td></tr> }
+                @foreach (var p in Model)
+                {
+                <tr>
+                    <td>@p.Id</td>
+                    <td><a asp-action="Details" asp-route-id="@p.Id" class="text-decoration-none fw-bold">@p.Name</a></td>
+                    <td>@p.Age سنة</td>
+                    <td><span class="badge @(p.Gender=="ذكر"?"bg-primary":"bg-pink text-dark")" style="background:@(p.Gender=="أنثى"?"#f48fb1":"")">@p.Gender</span></td>
+                    <td>@p.Phone</td>
+                    <td>@p.RegisteredAt.ToString("dd/MM/yyyy")</td>
+                    <td class="d-flex gap-1">
+                        <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-sm btn-outline-info"><i class="bi bi-eye"></i></a>
+                        <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                        <form asp-action="Delete" asp-route-id="@p.Id" method="post" onsubmit="return confirm('هل تريد حذف هذا المريض؟')">
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

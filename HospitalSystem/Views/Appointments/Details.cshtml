@@ -1,0 +1,48 @@
+@model HospitalSystem.Models.Appointment
+@{ ViewData["Title"] = "تفاصيل الموعد"; }
+<div class="row g-3">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header bg-white fw-bold"><i class="bi bi-info-circle me-2 text-primary"></i>بيانات الموعد</div>
+            <div class="card-body">
+                <table class="table table-borderless mb-0">
+                    <tr><th class="text-muted w-40">المريض</th><td>@Model.Patient?.Name</td></tr>
+                    <tr><th class="text-muted">الدكتور</th><td>@Model.Doctor?.Name</td></tr>
+                    <tr><th class="text-muted">التخصص</th><td>@Model.Doctor?.Specialization</td></tr>
+                    <tr><th class="text-muted">التاريخ</th><td>@Model.Date.ToString("dd/MM/yyyy HH:mm")</td></tr>
+                    <tr><th class="text-muted">الحالة</th>
+                        <td><span class="badge @(Model.Status=="مكتمل"?"bg-success":Model.Status=="ملغي"?"bg-danger":"bg-warning text-dark")">@Model.Status</span></td>
+                    </tr>
+                    @if (Model.Notes != null) { <tr><th class="text-muted">ملاحظات</th><td>@Model.Notes</td></tr> }
+                </table>
+            </div>
+            <div class="card-footer bg-white d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-warning">تعديل</a>
+                <a asp-controller="Prescriptions" asp-action="Create" asp-route-appointmentId="@Model.Id" class="btn btn-sm btn-success">+ وصفة طبية</a>
+                <a asp-action="Index" class="btn btn-sm btn-outline-secondary">رجوع</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header bg-white"><i class="bi bi-file-earmark-medical me-2 text-danger"></i>الوصفات الطبية (@Model.Prescriptions?.Count)</div>
+            <div class="card-body p-0">
+                <table class="table mb-0">
+                    <thead><tr><th>الدواء</th><th>الجرعة</th><th>ملاحظات</th></tr></thead>
+                    <tbody>
+                        @if (Model.Prescriptions == null || !Model.Prescriptions.Any())
+                        { <tr><td colspan="3" class="text-center text-muted py-3">لا توجد وصفات</td></tr> }
+                        @foreach (var p in Model.Prescriptions ?? new List<HospitalSystem.Models.Prescription>())
+                        {
+                        <tr>
+                            <td class="fw-bold">@p.Medicine</td>
+                            <td>@p.Dosage</td>
+                            <td class="text-muted small">@p.Notes</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
